@@ -1,0 +1,33 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/mail-cleaner",
+      "destination": "https://mail-cleaner.example.com/"
+    },
+    {
+      "source": "/mail-cleaner/:path*",
+      "destination": "https://mail-cleaner.example.com/:path*"
+    },
+    {
+      "source": "/lego-set-tracker",
+      "destination": "https://lego-set-tracker.example.com/"
+    },
+    {
+      "source": "/lego-set-tracker/:path*",
+      "destination": "https://lego-set-tracker.example.com/:path*"
+    },
+    {
+      "source": "/game-objective-tracker",
+      "destination": "https://game-objective-tracker.example.com/"
+    },
+    {
+      "source": "/game-objective-tracker/:path*",
+      "destination": "https://game-objective-tracker.example.com/:path*"
+    },
+    {
+      "source": "/((?!mail-cleaner|lego-set-tracker|game-objective-tracker|assets|favicon\\.svg|icons\\.svg).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

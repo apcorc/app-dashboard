@@ -1,0 +1,14 @@
+# Cloudflare Pages _redirects
+# Place this file in the published site root (copy next to dist/ contents, or into public/ before build).
+# App proxies (200 = rewrite/proxy) must appear BEFORE the SPA fallback.
+# Replace *.example.com with your real app origins.
+
+/mail-cleaner          https://mail-cleaner.example.com/                 200
+/mail-cleaner/*        https://mail-cleaner.example.com/:splat           200
+/lego-set-tracker      https://lego-set-tracker.example.com/             200
+/lego-set-tracker/*    https://lego-set-tracker.example.com/:splat       200
+/game-objective-tracker      https://game-objective-tracker.example.com/           200
+/game-objective-tracker/*    https://game-objective-tracker.example.com/:splat     200
+
+# Hub SPA fallback for client-side paths (keep after app rules)
+/*    /index.html   200

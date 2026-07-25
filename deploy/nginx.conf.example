@@ -1,0 +1,56 @@
+# Example Nginx site config for App Hub + sub-path apps.
+# Adapt server_name, root, and upstreams to your environment.
+#
+# root should point at the Vite production build (dist/).
+
+server {
+  listen 80;
+  server_name apphub.example.com;
+
+  root /var/www/app-hub/dist;
+  index index.html;
+
+  # --- Sub-path apps (proxied) — declare BEFORE the SPA fallback ---
+
+  location = /mail-cleaner {
+    return 302 /mail-cleaner/;
+  }
+
+  location /mail-cleaner/ {
+    proxy_pass http://mail-cleaner.internal/;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+
+  location = /lego-set-tracker {
+    return 302 /lego-set-tracker/;
+  }
+
+  location /lego-set-tracker/ {
+    proxy_pass http://lego-set-tracker.internal/;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+
+  location = /game-objective-tracker {
+    return 302 /game-objective-tracker/;
+  }
+
+  location /game-objective-tracker/ {
+    proxy_pass http://game-objective-tracker.internal/;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+
+  # --- Hub static assets + SPA fallback ---
+
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+}
